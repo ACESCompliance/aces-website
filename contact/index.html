@@ -110,7 +110,8 @@
     <p class="cta-sub">Book twenty minutes, or send a note and you will receive a reply within one business day. If you already know which report or record eats your supervisors' shifts, mention it, and we can talk about whether the 14-Day Pilot fits.</p>
 
     <div id="form-wrapper">
-      <form name="consultation-request" class="contact-form" id="consultation-form">
+      <form name="consultation-request" class="contact-form" id="consultation-form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="consultation-request">
         <p class="honeypot"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="form-row">
@@ -261,6 +262,12 @@ document.getElementById('consultation-form').addEventListener('submit',function(
     message:msg,
     source:'website_readiness_form'
   };
+  // Copy to Netlify Forms so Netlify emails Nour on every request. Fire and forget; Supabase stays the record.
+  try{
+    var nf=new URLSearchParams();
+    fd.forEach(function(v,k){nf.append(k,v);});
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:nf.toString()}).catch(function(){});
+  }catch(e){}
   btn.disabled=true;btn.textContent='Sending';
   insertRequest(row).then(function(res){
     if(res.error){throw res.error;}
