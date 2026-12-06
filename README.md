@@ -14,6 +14,8 @@ Marketing website for ACES Compliance Systems LLC — "Buying your time back." M
 - `/who-we-work-with/` — the operations, the sponsor, the first task
 - `/about/` — Nour Alsharife, Founder
 - `/faq/` — questions and answers (also published as FAQ structured data)
+- `/ai-incident-write-ups/` — use-case page: AI for incident write-ups and root cause analysis (added 2026-12-06)
+- `/supervisor-ai-training/` — use-case page: AI training for warehouse and 3PL shift supervisors (added 2026-12-06)
 - `/contact/` — the form and Calendly
 - `styles.css` and `site.js` are shared by every page. Old one-page links such as /#faq forward to the new pages.
 - `archive/` — v1 OSHA-era site (not linked, blocked in robots.txt)
